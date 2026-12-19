@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="PicMilao – One photo. Find its matches.">
 <meta property="og:description" content="Find matching and duplicate photos in your own gallery, privately in your browser. By IUH Studio.">
-<meta property="og:image" content="icon-512.png">
+<meta property="og:image" content="hero-scenery.webp">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,19 +75,21 @@
           <li>Download matches one by one or all together as ZIP</li>
         </ul>
       </div>
-      <div class="hero-right showcase" aria-hidden="true">
+      <div class="hero-right showcase">
         <div class="show-card show-ref">
-          <div class="sample-art art-a"></div>
+          <img class="sample-art hero-photo" src="hero-scenery.webp" alt="Reference photo: emerald mountain lake with snow peaks and a wooden boat at golden hour" width="1024" height="1280" fetchpriority="high">
           <span class="show-tag">Reference photo</span>
+          <span class="match-pct">Your photo</span>
         </div>
+        <div class="show-arrow" aria-hidden="true">&#8594;</div>
         <div class="show-matches">
-          <div class="show-card"><div class="sample-art art-a2"></div><span class="match-badge">Same Photo</span></div>
-          <div class="show-card"><div class="sample-art art-a3"></div><span class="match-badge">Cropped Version</span></div>
-          <div class="show-card"><div class="sample-art art-a4"></div><span class="match-badge">Higher Resolution</span></div>
+          <div class="show-card"><img class="sample-art hero-photo" src="hero-scenery.webp" alt="Same photo found: emerald mountain lake" width="1024" height="1280" loading="lazy"><span class="match-badge">Same Photo</span><span class="match-pct">100% match</span></div>
+          <div class="show-card"><img class="sample-art hero-photo hero-cropped" src="hero-scenery.webp" alt="Cropped version of the same mountain lake photo" width="1024" height="1280" loading="lazy"><span class="match-badge">Cropped Version</span><span class="match-pct">94% match</span></div>
+          <div class="show-card"><img class="sample-art hero-photo hero-hires" src="hero-scenery.webp" alt="Higher resolution version of the same mountain lake photo" width="1024" height="1280" loading="lazy"><span class="match-badge">Higher Resolution</span><span class="match-pct">98% match</span></div>
         </div>
       </div>
     </div>
-    <p class="fine hero-fine">Sample artwork shown. PicMilao matches pictures by look and colour — it does not identify people.</p>
+    <p class="fine hero-fine">Sample photo shown — one reference, its matches found together. PicMilao matches pictures by look and colour — it does not identify people.</p>
   </section>
 
   <!-- MY PHOTOS TOOL -->

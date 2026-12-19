@@ -327,3 +327,41 @@ details,.result-card{background:var(--charcoal);border-color:var(--line)}
 .art-a2{background:radial-gradient(circle at 48% 34%,#F2D492 0 17%,transparent 18%),linear-gradient(160deg,#257A4E,#0A2A1D 70%)}
 .art-a3{background:radial-gradient(circle at 52% 30%,#EBCB8B 0 16%,transparent 17%),linear-gradient(150deg,#185C3A,#062016 75%)}
 .art-a4{background:radial-gradient(circle at 50% 36%,#F2D492 0 15%,transparent 16%),linear-gradient(170deg,#1E6B45,#04150E 70%)}
+
+/* ===== Hero relevant pictures: reference + matches ===== */
+.hero-right.showcase{align-items:center;gap:16px}
+.show-card{overflow:hidden;border-radius:20px}
+img.sample-art.hero-photo{display:block;width:100%;height:236px;object-fit:cover;object-position:center 42%;
+ border-radius:20px;border:1px solid rgba(216,183,122,.45);
+ box-shadow:0 24px 60px rgba(0,0,0,.5);transition:transform .45s ease}
+.show-ref{width:212px}
+.show-ref img.sample-art.hero-photo{height:300px;border:2px solid var(--gold);
+ box-shadow:0 28px 70px rgba(216,183,122,.25),0 24px 60px rgba(0,0,0,.55)}
+.show-matches{display:flex;flex-direction:column;gap:14px}
+.show-matches .show-card{width:168px;transform:none}
+.show-matches img.sample-art.hero-photo{height:94px}
+img.hero-cropped{transform:scale(1.65);object-position:68% 58%}
+img.hero-hires{filter:saturate(1.18) contrast(1.07) brightness(1.04)}
+.show-card:hover img.hero-photo{transform:scale(1.05)}
+.show-card:hover img.hero-cropped{transform:scale(1.78)}
+.match-pct{position:absolute;top:10px;right:10px;background:rgba(4,21,14,.88);
+ color:#EFDCB4;border:1px solid rgba(216,183,122,.55);backdrop-filter:blur(6px);
+ font-weight:800;font-size:11.5px;letter-spacing:.03em;padding:4px 10px;border-radius:999px}
+.show-arrow{font-size:34px;color:var(--gold);text-shadow:0 0 24px rgba(216,183,122,.65);flex:none}
+@media (max-width:900px){
+ .hero-right.showcase{justify-content:center}
+ .show-ref{width:min(240px,62vw)}
+ .show-ref img.sample-art.hero-photo{height:290px}
+ .show-matches .show-card{width:min(168px,38vw)}
+ .show-matches img.sample-art.hero-photo{height:112px}
+ .show-arrow{font-size:26px}
+}
+@media (max-width:480px){
+ .hero-right.showcase{gap:10px}
+ .show-ref{width:52vw}
+ .show-ref img.sample-art.hero-photo{height:240px}
+ .show-matches .show-card{width:36vw}
+ .show-matches img.sample-art.hero-photo{height:96px}
+ .match-badge,.show-tag{font-size:10.5px;padding:4px 8px;left:7px;bottom:7px}
+ .match-pct{font-size:10px;padding:3px 7px;top:7px;right:7px}
+}
