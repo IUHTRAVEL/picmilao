@@ -387,7 +387,8 @@ img.hero-hires{filter:saturate(1.18) contrast(1.07) brightness(1.04)}
 /* ===== Owner section ===== */
 .owner-wrap{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:34px;align-items:center;margin-top:30px}
 .owner-photo{margin:0;border:1px solid rgba(216,183,122,.55);border-radius:22px;overflow:hidden;background:#0A2A1D;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.owner-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 12%}
+.owner-gallery{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:#07231A}
+.owner-gallery img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 8%;border:1px solid rgba(216,183,122,.65);border-radius:14px}
 .owner-photo figcaption{display:flex;flex-direction:column;gap:2px;padding:16px 20px;background:linear-gradient(165deg,#0E3524,#07231A)}
 .owner-photo figcaption strong{font-family:"Cormorant Garamond",serif;font-size:26px;color:#F5EFE5}
 .owner-photo figcaption span{color:#D8B77A;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
