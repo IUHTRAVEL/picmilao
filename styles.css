@@ -854,3 +854,35 @@ img.hero-hires{filter:saturate(1.18) contrast(1.07) brightness(1.04)}
 @media(prefers-reduced-motion:reduce){
   .brand-byline-track{animation:none}
 }
+
+/* ===== Selected picture deselect cross (user order 20 Dec) ===== */
+.thumbs figure{position:relative}
+.gal-thumbs{gap:10px;max-height:340px;overflow-y:auto;padding:2px}
+.gal-thumbs figure{width:76px}
+.gal-thumbs img{width:76px;height:76px;border-width:1px}
+.gal-thumbs figcaption{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb-remove{
+  position:absolute;top:6px;right:6px;z-index:3;
+  width:28px;height:28px;padding:0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(4,21,14,.92);color:#fff;
+  border:2px solid #D8B77A;font-size:20px;line-height:1;font-weight:800;
+  cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);
+}
+.thumb-remove:hover,.thumb-remove:focus-visible{
+  background:#B3261E;border-color:#fff;outline:none;transform:scale(1.08);
+}
+.result-card .thumb-remove{top:8px;right:8px}
+@media(max-width:420px){
+  .gal-thumbs figure{width:68px}
+  .gal-thumbs img{width:68px;height:68px}
+  .thumb-remove{width:30px;height:30px}
+}
+
+/* ===== How It Works: English + Roman Urdu ===== */
+.how-card .how-urdu{
+  margin-top:14px;padding-top:12px;
+  border-top:1px dashed rgba(216,183,122,.55);
+  color:#EFDCB4;font-size:15px;line-height:1.65;
+}
+.how-card .how-urdu strong{color:var(--gold);letter-spacing:.02em}

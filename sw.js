@@ -1,4 +1,4 @@
-const CACHE = 'picmilao-v6-sliding-byline';
+const CACHE = 'picmilao-v8-how-urdu';
 const CORE = ['./', './index.html', './styles.css', './app.js', './matching.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => {

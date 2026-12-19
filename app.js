@@ -3,12 +3,14 @@
 
 const $ = (id) => document.getElementById(id);
 const refInput = $('refInput'), galInput = $('galInput'), folderInput = $('folderInput');
-const refThumbs = $('refThumbs'), galCount = $('galCount'), statusEl = $('status');
+const refThumbs = $('refThumbs'), galThumbs = $('galThumbs'), galCount = $('galCount'), statusEl = $('status');
 const resultsEl = $('results'), resultsHead = $('resultsHead'), resultsTitle = $('resultsTitle');
 const progressWrap = $('progressWrap'), progressBar = $('progressBar'), progressText = $('progressText');
 
 let referenceFiles = [];   // max 2
 let galleryFiles = [];
+let refUrls = [];
+let galUrls = [];
 let matches = [];          // {file, score, url}
 const THRESHOLDS = { strict: 90, balanced: 75, broad: 60 };
 
@@ -37,25 +39,75 @@ if ('serviceWorker' in navigator) {
 if (!('webkitdirectory' in document.createElement('input'))) $('folderLabel').style.display = 'none';
 
 /* ---------- file picking ---------- */
+function makeRemoveBtn(label, onRemove) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'thumb-remove';
+  btn.textContent = '×';
+  btn.title = label;
+  btn.setAttribute('aria-label', label);
+  btn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); onRemove(); });
+  return btn;
+}
+function renderReferences() {
+  refThumbs.innerHTML = '';
+  referenceFiles.forEach((f, idx) => {
+    const fig = document.createElement('figure');
+    const img = document.createElement('img');
+    img.src = refUrls[idx]; img.alt = 'Reference photo';
+    const cap = document.createElement('figcaption'); cap.textContent = f.name;
+    const removeBtn = makeRemoveBtn('Remove reference photo ' + f.name, () => {
+      URL.revokeObjectURL(refUrls[idx]);
+      referenceFiles.splice(idx, 1);
+      refUrls.splice(idx, 1);
+      refInput.value = '';
+      renderReferences();
+      setStatus(referenceFiles.length
+        ? referenceFiles.length + ' reference photo(s) ready.'
+        : 'Reference photo removed. Choose 1 or 2 reference photos.');
+    });
+    fig.append(img, removeBtn, cap); refThumbs.appendChild(fig);
+  });
+}
+function renderGallery() {
+  galThumbs.innerHTML = '';
+  galleryFiles.forEach((f, idx) => {
+    const fig = document.createElement('figure');
+    const img = document.createElement('img');
+    img.src = galUrls[idx]; img.alt = f.name; img.loading = 'lazy';
+    const cap = document.createElement('figcaption'); cap.textContent = f.name;
+    const removeBtn = makeRemoveBtn('Remove gallery photo ' + f.name, () => {
+      URL.revokeObjectURL(galUrls[idx]);
+      galleryFiles.splice(idx, 1);
+      galUrls.splice(idx, 1);
+      galInput.value = ''; folderInput.value = '';
+      renderGallery();
+      setStatus(galleryFiles.length
+        ? 'Photo removed. ' + galleryFiles.length + ' gallery photo(s) selected.'
+        : 'Photo removed. No gallery photos selected.');
+    });
+    fig.append(img, removeBtn, cap); galThumbs.appendChild(fig);
+  });
+  galCount.textContent = galleryFiles.length
+    ? galleryFiles.length + ' gallery photo(s) selected. They stay on your device.'
+    : 'No gallery photos selected yet.';
+}
 function addReferences(files) {
   const imgs = Array.from(files).filter(isImage);
   if (!imgs.length) { setStatus('Please choose an image file for the reference.'); return; }
+  refUrls.forEach(u => URL.revokeObjectURL(u));
   referenceFiles = imgs.slice(0, 2);
-  refThumbs.innerHTML = '';
-  referenceFiles.forEach(f => {
-    const fig = document.createElement('figure');
-    const img = document.createElement('img');
-    img.src = URL.createObjectURL(f); img.alt = 'Reference photo';
-    const cap = document.createElement('figcaption'); cap.textContent = f.name;
-    fig.append(img, cap); refThumbs.appendChild(fig);
-  });
+  refUrls = referenceFiles.map(f => URL.createObjectURL(f));
+  renderReferences();
   setStatus(referenceFiles.length + ' reference photo(s) ready.');
 }
 function addGallery(files) {
   const imgs = Array.from(files).filter(isImage);
   if (!imgs.length) { setStatus('No image files found in that selection.'); return; }
+  galUrls.forEach(u => URL.revokeObjectURL(u));
   galleryFiles = imgs;
-  galCount.textContent = galleryFiles.length + ' gallery photo(s) selected. They stay on your device.';
+  galUrls = galleryFiles.map(f => URL.createObjectURL(f));
+  renderGallery();
   setStatus('');
 }
 refInput.addEventListener('change', () => addReferences(refInput.files));
@@ -130,7 +182,7 @@ async function runSearch() {
   }
 }
 
-function renderResults(threshold) {
+function renderResults(threshold, checkedSet) {
   resultsEl.innerHTML = '';
   resultsHead.hidden = matches.length === 0;
   resultsTitle.textContent = 'Matching folder — ' + matches.length + ' photo(s), ' + threshold + '%+';
@@ -145,13 +197,24 @@ function renderResults(threshold) {
     const row = document.createElement('div'); row.className = 'row';
     const label = document.createElement('label');
     const cb = document.createElement('input');
-    cb.type = 'checkbox'; cb.checked = true; cb.dataset.idx = idx; cb.className = 'pick';
+    cb.type = 'checkbox'; cb.checked = checkedSet ? checkedSet.has(m) : true;
+    cb.dataset.idx = idx; cb.className = 'pick';
     label.append(cb, document.createTextNode(' Select'));
     const dl = document.createElement('button');
     dl.type = 'button'; dl.className = 'dl-btn'; dl.textContent = 'Download';
     dl.addEventListener('click', () => downloadOne(m));
     row.append(label, dl); meta.append(name, row);
-    card.append(img, badge, meta);
+    const removeBtn = makeRemoveBtn('Remove matching photo ' + m.file.name, () => {
+      const checked = new Set(selectedMatches());
+      checked.delete(m);
+      if (m.url) URL.revokeObjectURL(m.url);
+      matches.splice(idx, 1);
+      renderResults(threshold, checked);
+      setStatus(matches.length
+        ? 'Photo removed. ' + matches.length + ' matching photo(s) left.'
+        : 'Photo removed. No matching photos left.');
+    });
+    card.append(img, badge, removeBtn, meta);
     resultsEl.appendChild(card);
   });
 }
@@ -199,8 +262,11 @@ $('zipBtn').addEventListener('click', async () => {
 });
 
 $('clearBtn').addEventListener('click', () => {
-  referenceFiles = []; galleryFiles = []; matches = [];
-  refThumbs.innerHTML = ''; resultsEl.innerHTML = ''; resultsHead.hidden = true;
+  refUrls.forEach(u => URL.revokeObjectURL(u));
+  galUrls.forEach(u => URL.revokeObjectURL(u));
+  referenceFiles = []; galleryFiles = []; matches = []; refUrls = []; galUrls = [];
+  refThumbs.innerHTML = ''; galThumbs.innerHTML = '';
+  resultsEl.innerHTML = ''; resultsHead.hidden = true;
   galCount.textContent = 'No gallery photos selected yet.';
   refInput.value = ''; galInput.value = ''; folderInput.value = '';
   setStatus('');
