@@ -565,3 +565,80 @@ img.hero-hires{filter:saturate(1.18) contrast(1.07) brightness(1.04)}
  .how-cards,.features-grid,.mode-cards{grid-template-columns:1fr}
  .section{padding-left:18px;padding-right:18px}
 }
+
+/* ===== Har card ka alag premium colour (user order) ===== */
+/* Hara + gold base barkarar; har card dark jewel-tone, text ivory saaf */
+.how-card,.features-grid .card,.rating-card,.price-card,.mode-card,.owner-services li{
+  color:#F7F1E3;
+}
+.how-card p,.features-grid .card p,.rating-card p,.price-card ul,.mode-card p{
+  color:#EDE8DA;
+}
+.how-card,.features-grid .card,.rating-card,.price-card,.owner-services li{
+  border-top:4px solid var(--card-accent,#D8B77A);
+  box-shadow:0 18px 42px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.how-card h3,.features-grid .card h3,.rating-card h3,.price-card h3{
+  color:var(--card-accent,#EFDCB4);
+}
+
+/* How It Works — 4 alag */
+.how-cards .how-card:nth-child(1){--card-accent:#8FD0AE;background:linear-gradient(155deg,#0E4A2C,#062B1B 72%)}
+.how-cards .how-card:nth-child(2){--card-accent:#67D7C4;background:linear-gradient(155deg,#0B4442,#052B2A 72%)}
+.how-cards .how-card:nth-child(3){--card-accent:#C6E88A;background:linear-gradient(155deg,#3A5410,#1D2D08 72%)}
+.how-cards .how-card:nth-child(4){--card-accent:#F0D28A;background:linear-gradient(155deg,#54400F,#2B2007 72%)}
+
+/* Two modes — 2 alag */
+.mode-cards .mode-my{--card-accent:#8FD0AE;background:linear-gradient(150deg,#0E5531,#06301F 74%);border-color:rgba(143,208,174,.75)}
+.mode-cards .mode-my h3{color:#B7EBCB}
+.mode-cards .mode-web{--card-accent:#D9B8FF;background:linear-gradient(150deg,#38245E,#1D1236 74%);border-color:rgba(216,183,122,.7)}
+.mode-cards .mode-web h3{color:#E7D7FF}
+
+/* Features — 8 alag */
+.features-grid .card:nth-child(1){--card-accent:#8FD0AE;background:linear-gradient(155deg,#0E4A2C,#062B1B 74%)}
+.features-grid .card:nth-child(2){--card-accent:#67D7C4;background:linear-gradient(155deg,#0B4442,#052B2A 74%)}
+.features-grid .card:nth-child(3){--card-accent:#9CCBFF;background:linear-gradient(155deg,#173E6B,#0B2340 74%)}
+.features-grid .card:nth-child(4){--card-accent:#D9B8FF;background:linear-gradient(155deg,#3B2566,#20123D 74%)}
+.features-grid .card:nth-child(5){--card-accent:#FFB3C7;background:linear-gradient(155deg,#5C2138,#33101E 74%)}
+.features-grid .card:nth-child(6){--card-accent:#FFC48A;background:linear-gradient(155deg,#5C3410,#331B07 74%)}
+.features-grid .card:nth-child(7){--card-accent:#C6E88A;background:linear-gradient(155deg,#3A5410,#1D2D08 74%)}
+.features-grid .card:nth-child(8){--card-accent:#F0D28A;background:linear-gradient(155deg,#54400F,#2B2007 74%)}
+
+/* Rating — 4 alag */
+.rating-cards .rating-card:nth-child(1){--card-accent:#8FD0AE;background:linear-gradient(155deg,#0E4A2C,#062B1B 74%)}
+.rating-cards .rating-card:nth-child(2){--card-accent:#9CCBFF;background:linear-gradient(155deg,#173E6B,#0B2340 74%)}
+.rating-cards .rating-card:nth-child(3){--card-accent:#FFB3C7;background:linear-gradient(155deg,#5C2138,#33101E 74%)}
+.rating-cards .rating-card:nth-child(4){--card-accent:#F0D28A;background:linear-gradient(155deg,#54400F,#2B2007 74%)}
+.rating-cards .rating-card .stars{color:var(--card-accent)}
+.rating-cards .rating-card .rating-meta{color:#EDE8DA!important;opacity:.82}
+
+/* Pricing — page par 4 cards hain, charon alag (Monthly featured gold) */
+.pricing .price-card:nth-child(1){--card-accent:#67D7C4;background:linear-gradient(155deg,#0B4442,#052B2A 74%)}
+.pricing .price-card:nth-child(2){--card-accent:#F0D28A;background:linear-gradient(155deg,#6B5214,#332607 74%);border-color:#D8B77A}
+.pricing .price-card:nth-child(3){--card-accent:#D9B8FF;background:linear-gradient(155deg,#3B2566,#20123D 74%)}
+.pricing .price-card:nth-child(4){--card-accent:#8FD0AE;background:linear-gradient(155deg,#0E4A2C,#062B1B 74%)}
+.pricing .price-card .price{color:#FFF8E8}
+.pricing .price-card li::before{color:var(--card-accent)}
+
+/* About services — 8 alag */
+.owner-services li:nth-child(1){--card-accent:#8FD0AE;background:linear-gradient(155deg,#0E4A2C,#062B1B 74%)}
+.owner-services li:nth-child(2){--card-accent:#67D7C4;background:linear-gradient(155deg,#0B4442,#052B2A 74%)}
+.owner-services li:nth-child(3){--card-accent:#9CCBFF;background:linear-gradient(155deg,#173E6B,#0B2340 74%)}
+.owner-services li:nth-child(4){--card-accent:#D9B8FF;background:linear-gradient(155deg,#3B2566,#20123D 74%)}
+.owner-services li:nth-child(5){--card-accent:#FFB3C7;background:linear-gradient(155deg,#5C2138,#33101E 74%)}
+.owner-services li:nth-child(6){--card-accent:#FFC48A;background:linear-gradient(155deg,#5C3410,#331B07 74%)}
+.owner-services li:nth-child(7){--card-accent:#C6E88A;background:linear-gradient(155deg,#3A5410,#1D2D08 74%)}
+.owner-services li:nth-child(8){--card-accent:#F0D28A;background:linear-gradient(155deg,#54400F,#2B2007 74%)}
+.owner-services li strong{color:var(--card-accent)}
+.owner-services li span{color:#EDE8DA}
+.owner-services li a{color:inherit}
+
+/* Owner hero correction */
+.hero-photo{object-position:center 8%!important}
+.show-ref img.sample-art.hero-photo{height:340px}
+.show-matches img.sample-art.hero-photo{height:150px}
+.show-card:hover img.hero-cropped{transform:none}
+.owner-gallery{grid-template-columns:1fr}
+.owner-gallery img{aspect-ratio:4/5;object-position:center 8%}
+@media(max-width:900px){.show-ref img.sample-art.hero-photo{height:320px}.show-matches img.sample-art.hero-photo{height:150px}}
+@media(max-width:480px){.show-ref img.sample-art.hero-photo{height:270px}.show-matches img.sample-art.hero-photo{height:128px}}
