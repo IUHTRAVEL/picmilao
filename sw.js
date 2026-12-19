@@ -1,4 +1,4 @@
-const CACHE = 'picmilao-v1';
+const CACHE = 'picmilao-v5-header-learn-ai';
 const CORE = ['./', './index.html', './styles.css', './app.js', './matching.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => {

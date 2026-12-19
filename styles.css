@@ -205,9 +205,6 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.12}
 .sample-art{height:236px;border-radius:20px;border:1px solid rgba(217,185,121,.35);
  box-shadow:var(--shadow)}
 .show-ref .sample-art{border-color:var(--gold);box-shadow:0 24px 60px rgba(217,185,121,.22)}
-.show-matches .show-card:nth-child(1){transform:rotate(-2deg)}
-.show-matches .show-card:nth-child(2){transform:translateY(-10px)}
-.show-matches .show-card:nth-child(3){transform:rotate(2deg)}
 .show-tag,.match-badge{backdrop-filter:blur(6px);border:1px solid rgba(217,185,121,.45);
  font-size:12.5px;letter-spacing:.04em;padding:5px 12px}
 .show-arrow{font-size:40px;text-shadow:0 0 24px rgba(217,185,121,.6)}
@@ -340,10 +337,9 @@ img.sample-art.hero-photo{display:block;width:100%;height:236px;object-fit:cover
 .show-matches{display:flex;flex-direction:column;gap:14px}
 .show-matches .show-card{width:168px;transform:none}
 .show-matches img.sample-art.hero-photo{height:94px}
-img.hero-cropped{transform:scale(1.65);object-position:68% 58%}
+img.hero-cropped{object-position:center 8%}
 img.hero-hires{filter:saturate(1.18) contrast(1.07) brightness(1.04)}
-.show-card:hover img.hero-photo{transform:scale(1.05)}
-.show-card:hover img.hero-cropped{transform:scale(1.78)}
+.show-card:hover img.hero-photo,.show-card:hover img.hero-cropped{transform:none}
 .match-pct{position:absolute;top:10px;right:10px;background:rgba(4,21,14,.88);
  color:#EFDCB4;border:1px solid rgba(216,183,122,.55);backdrop-filter:blur(6px);
  font-weight:800;font-size:11.5px;letter-spacing:.03em;padding:4px 10px;border-radius:999px}
@@ -465,7 +461,7 @@ img.hero-hires{filter:saturate(1.18) contrast(1.07) brightness(1.04)}
 .show-matches .show-card:nth-child(3),
 .show-card.show-ref{transform:none}
 .show-card:hover img.hero-photo{transform:none}
-.show-card:hover img.hero-cropped{transform:scale(1.65)}
+.show-card:hover img.hero-cropped{transform:none}
 .show-tag,.match-badge{
  left:10px;right:10px;bottom:10px;text-align:center;
  font-size:17px;font-weight:800;line-height:1.25;letter-spacing:.01em;
@@ -642,3 +638,183 @@ img.hero-hires{filter:saturate(1.18) contrast(1.07) brightness(1.04)}
 .owner-gallery img{aspect-ratio:4/5;object-position:center 8%}
 @media(max-width:900px){.show-ref img.sample-art.hero-photo{height:320px}.show-matches img.sample-art.hero-photo{height:150px}}
 @media(max-width:480px){.show-ref img.sample-art.hero-photo{height:270px}.show-matches img.sample-art.hero-photo{height:128px}}
+
+/* About layout fix: left picture, right detail */
+.sec-about .owner-wrap{display:flex!important;flex-direction:row;align-items:flex-start;gap:42px;width:100%}
+.sec-about .owner-photo{flex:0 0 min(380px,38%);width:min(380px,38%);position:sticky;top:96px}
+.sec-about .owner-text{flex:1 1 auto;min-width:0;text-align:left}
+.sec-about .owner-gallery{grid-template-columns:1fr!important}
+.sec-about .owner-gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 8%}
+@media(max-width:760px){
+ .sec-about .owner-wrap{flex-direction:column!important;gap:26px}
+ .sec-about .owner-photo{flex:none;width:100%;max-width:440px;margin:0 auto;position:static}
+ .sec-about .owner-text{width:100%}
+}
+
+/* ===== Har card WAZEH alag colour — final override (user order 20 Dec) ===== */
+/* Har group ke andar koi do card ek jaisay nahi: emerald, teal, blue,
+   purple, rose, orange, lime, gold — sab saaf nazar aanay walay rang. */
+.how-cards .how-card,.features-grid .card,.rating-cards .rating-card,
+.pricing .price-card,.mode-cards .mode-card,.owner-services li,
+#about .cards.two .card,#contact .cards.two .card{
+  border:2px solid var(--card-accent,#D8B77A)!important;
+  border-top:6px solid var(--card-accent,#D8B77A)!important;
+  color:#FFFFFF!important;
+}
+.how-cards .how-card p,.features-grid .card p,.rating-cards .rating-card p,
+.pricing .price-card ul,.mode-cards .mode-card p,.owner-services li span,
+#about .cards.two .card p,#contact .cards.two .card p{color:#F5F0E6!important}
+.how-cards .how-card h3,.features-grid .card h3,.rating-cards .rating-card h3,
+.pricing .price-card h3,.mode-cards .mode-card h3,.owner-services li strong,
+#about .cards.two .card h3,#contact .cards.two .card h3{color:var(--card-accent)!important}
+
+/* How It Works — 4 wazeh alag */
+.how-cards .how-card:nth-child(1){--card-accent:#7CFFB2;background:linear-gradient(155deg,#0B7A43,#064E2B 78%)!important}
+.how-cards .how-card:nth-child(2){--card-accent:#6FFFF2;background:linear-gradient(155deg,#007F7B,#004F52 78%)!important}
+.how-cards .how-card:nth-child(3){--card-accent:#D9F99D;background:linear-gradient(155deg,#4D7C0F,#2F4A08 78%)!important}
+.how-cards .how-card:nth-child(4){--card-accent:#FDE68A;background:linear-gradient(155deg,#A16207,#5C3D05 78%)!important}
+
+/* Two Modes — emerald vs purple */
+.mode-cards .mode-my{--card-accent:#7CFFB2;background:linear-gradient(150deg,#0B7A43,#064E2B 80%)!important}
+.mode-cards .mode-web{--card-accent:#D8B4FE;background:linear-gradient(150deg,#6D28A8,#35145E 80%)!important}
+
+/* Features — 8 cards, har ek bilkul alag wazeh colour */
+.features-grid .card:nth-child(1){--card-accent:#7CFFB2;background:linear-gradient(155deg,#0B7A43,#064E2B 78%)!important} /* Private by design — emerald */
+.features-grid .card:nth-child(2){--card-accent:#6FFFF2;background:linear-gradient(155deg,#007F7B,#004F52 78%)!important} /* Fast matching — teal */
+.features-grid .card:nth-child(3){--card-accent:#8EC5FF;background:linear-gradient(155deg,#145DA0,#0B2E5B 78%)!important} /* One folder ZIP — blue */
+.features-grid .card:nth-child(4){--card-accent:#D8B4FE;background:linear-gradient(155deg,#6D28A8,#35145E 78%)!important} /* Install like app — purple */
+.features-grid .card:nth-child(5){--card-accent:#FFB3C7;background:linear-gradient(155deg,#A4133C,#590D2A 78%)!important} /* Built for creators — rose */
+.features-grid .card:nth-child(6){--card-accent:#FFC48A;background:linear-gradient(155deg,#B45309,#6B2D05 78%)!important} /* Honest results — orange */
+.features-grid .card:nth-child(7){--card-accent:#D9F99D;background:linear-gradient(155deg,#4D7C0F,#2F4A08 78%)!important} /* Two reference photos — lime */
+.features-grid .card:nth-child(8){--card-accent:#FDE68A;background:linear-gradient(155deg,#A16207,#5C3D05 78%)!important} /* Sensitivity control — gold */
+
+/* Rating — 4 wazeh alag */
+.rating-cards .rating-card:nth-child(1){--card-accent:#7CFFB2;background:linear-gradient(155deg,#0B7A43,#064E2B 78%)!important}
+.rating-cards .rating-card:nth-child(2){--card-accent:#8EC5FF;background:linear-gradient(155deg,#145DA0,#0B2E5B 78%)!important}
+.rating-cards .rating-card:nth-child(3){--card-accent:#FFB3C7;background:linear-gradient(155deg,#A4133C,#590D2A 78%)!important}
+.rating-cards .rating-card:nth-child(4){--card-accent:#FDE68A;background:linear-gradient(155deg,#A16207,#5C3D05 78%)!important}
+.rating-cards .rating-card .stars{color:var(--card-accent)!important}
+
+/* Pricing — 4 wazeh alag (Monthly featured gold) */
+.pricing .price-card:nth-child(1){--card-accent:#6FFFF2;background:linear-gradient(155deg,#007F7B,#004F52 78%)!important}
+.pricing .price-card:nth-child(2){--card-accent:#FDE68A;background:linear-gradient(155deg,#B45309,#6B2D05 78%)!important}
+.pricing .price-card:nth-child(3){--card-accent:#D8B4FE;background:linear-gradient(155deg,#6D28A8,#35145E 78%)!important}
+.pricing .price-card:nth-child(4){--card-accent:#7CFFB2;background:linear-gradient(155deg,#0B7A43,#064E2B 78%)!important}
+.pricing .price-card li::before{color:var(--card-accent)!important}
+
+/* About services — 8 wazeh alag */
+.owner-services li:nth-child(1){--card-accent:#7CFFB2;background:linear-gradient(155deg,#0B7A43,#064E2B 78%)!important}
+.owner-services li:nth-child(2){--card-accent:#6FFFF2;background:linear-gradient(155deg,#007F7B,#004F52 78%)!important}
+.owner-services li:nth-child(3){--card-accent:#8EC5FF;background:linear-gradient(155deg,#145DA0,#0B2E5B 78%)!important}
+.owner-services li:nth-child(4){--card-accent:#D8B4FE;background:linear-gradient(155deg,#6D28A8,#35145E 78%)!important}
+.owner-services li:nth-child(5){--card-accent:#FFB3C7;background:linear-gradient(155deg,#A4133C,#590D2A 78%)!important}
+.owner-services li:nth-child(6){--card-accent:#FFC48A;background:linear-gradient(155deg,#B45309,#6B2D05 78%)!important}
+.owner-services li:nth-child(7){--card-accent:#D9F99D;background:linear-gradient(155deg,#4D7C0F,#2F4A08 78%)!important}
+.owner-services li:nth-child(8){--card-accent:#FDE68A;background:linear-gradient(155deg,#A16207,#5C3D05 78%)!important}
+
+/* About / Contact ke baqi cards bhi alag */
+#about .cards.two .card:nth-child(1){--card-accent:#8EC5FF;background:linear-gradient(155deg,#145DA0,#0B2E5B 78%)!important}
+#about .cards.two .card:nth-child(2){--card-accent:#FFB3C7;background:linear-gradient(155deg,#A4133C,#590D2A 78%)!important}
+#contact .cards.two .card:nth-child(1){--card-accent:#6FFFF2;background:linear-gradient(155deg,#007F7B,#004F52 78%)!important}
+#contact .cards.two .card:nth-child(2){--card-accent:#FDE68A;background:linear-gradient(155deg,#A16207,#5C3D05 78%)!important}
+
+/* ===== FINAL correction (user order 20 Dec): cards UNIFORM premium,
+   har SECTION ka background WAZEH alag ===== */
+/* --- Section backgrounds: sab alag alag saaf nazar aanay walay --- */
+.hero{max-width:none;background:
+ radial-gradient(900px 460px at 50% 0%,rgba(216,183,122,.20),transparent 62%),
+ linear-gradient(180deg,#06281A 0%,#04150E 100%)}
+.sec-tool{--sec-accent:#8FD0AE;background:
+ radial-gradient(820px 380px at 88% 0%,rgba(143,208,174,.16),transparent 60%),
+ linear-gradient(180deg,#0A4A34 0%,#06301F 100%)}
+.sec-web{--sec-accent:#8EC5FF;background:
+ radial-gradient(820px 380px at 8% 0%,rgba(142,197,255,.16),transparent 60%),
+ linear-gradient(180deg,#0E3A5C 0%,#082540 100%)}
+.sec-how{--sec-accent:#C6E88A;background:
+ radial-gradient(860px 400px at 92% 0%,rgba(198,232,138,.14),transparent 60%),
+ linear-gradient(180deg,#2E4A10 0%,#1B3008 100%)}
+.sec-ratings{--sec-accent:#FFC48A;background:
+ radial-gradient(860px 400px at 10% 0%,rgba(255,196,138,.16),transparent 60%),
+ linear-gradient(180deg,#54300C 0%,#331C05 100%)}
+.sec-pricing{--sec-accent:#FDE68A;background:
+ radial-gradient(860px 400px at 90% 0%,rgba(253,230,138,.18),transparent 60%),
+ linear-gradient(180deg,#6B5214 0%,#403008 100%)}
+.sec-help{--sec-accent:#6FFFF2;background:
+ radial-gradient(820px 380px at 8% 0%,rgba(111,255,242,.13),transparent 60%),
+ linear-gradient(180deg,#0B4A47 0%,#06302E 100%)}
+.sec-about{--sec-accent:#D8B77A;background:
+ radial-gradient(900px 420px at 92% 0%,rgba(216,183,122,.16),transparent 60%),
+ linear-gradient(180deg,#14532D 0%,#0A3319 100%)}
+.sec-contact{--sec-accent:#FFB3C7;background:
+ radial-gradient(820px 380px at 10% 0%,rgba(255,179,199,.14),transparent 60%),
+ linear-gradient(180deg,#4A1F38 0%,#2C1120 100%)}
+/* Features How section ke andar hai: usay alag purple panel bana kar
+   wazeh alag section jaisa dikhaya gaya hai */
+.sec-how h2.mt{margin-top:60px;padding:30px 30px 4px;border-radius:24px 24px 0 0;
+ background:linear-gradient(180deg,#3B2566,#2A1A4A)}
+.sec-how .features-grid{margin-top:0;padding:20px 30px 32px;border-radius:0 0 24px 24px;
+ background:linear-gradient(180deg,#2A1A4A,#1D1236)}
+@media(max-width:640px){
+ .sec-how h2.mt{padding:24px 18px 2px}
+ .sec-how .features-grid{padding:16px 18px 24px}
+}
+/* --- Cards: sab UNIFORM ek hi premium hara-charcoal + gold --- */
+.card,.tool,.sec-help details,
+.how-cards .how-card:nth-child(n),.features-grid .card:nth-child(n),
+.rating-cards .rating-card:nth-child(n),.pricing .price-card:nth-child(n),
+.mode-cards .mode-my,.mode-cards .mode-web,
+.owner-services li:nth-child(n),
+#about .cards.two .card:nth-child(n),#contact .cards.two .card:nth-child(n){
+ --card-accent:#D8B77A;
+ background:linear-gradient(160deg,#14261D,#0A1710 78%)!important;
+ border:1px solid rgba(216,183,122,.45)!important;
+ border-top:3px solid #D8B77A!important;
+ color:#FFFFFF!important;
+}
+.pricing .price-card.featured{border:2px solid #D8B77A!important;
+ box-shadow:0 14px 34px rgba(0,0,0,.38)}
+.card h3,.how-cards .how-card h3,.features-grid .card h3,
+.rating-cards .rating-card h3,.pricing .price-card h3,
+.mode-cards .mode-card h3,.owner-services li strong,
+#about .cards.two .card h3,#contact .cards.two .card h3{color:#E7CD93!important}
+.card p,.how-cards .how-card p,.features-grid .card p,
+.rating-cards .rating-card p,.pricing .price-card ul,
+.mode-cards .mode-card p,.owner-services li span,
+#about .cards.two .card p,#contact .cards.two .card p{color:#F5F0E6!important}
+.rating-cards .rating-card .stars{color:#D8B77A!important}
+.pricing .price-card li::before{color:#D8B77A!important}
+
+/* ===== FINAL hero straight alignment (user order 20 Dec) =====
+   Hero pictures bilkul seedhi: koi tilt, rotate, translate ya scale nahi.
+   Reference, arrow aur teeno match pictures equal gaps ke sath aligned. */
+.hero-right.showcase{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:16px!important;flex-wrap:nowrap!important;
+}
+.hero-right.showcase .show-card,
+.hero-right.showcase .show-card:nth-child(n),
+.hero-right.showcase .show-matches .show-card:nth-child(n),
+.hero-right.showcase .show-arrow{
+  transform:none!important;translate:none!important;rotate:none!important;
+  margin:0!important;
+}
+.hero-right.showcase .show-matches{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:center!important;gap:16px!important;margin:0!important;padding:0!important;
+}
+.hero-right.showcase .show-card{flex:none!important}
+.hero-right.showcase img.hero-photo,
+.hero-right.showcase img.hero-cropped,
+.hero-right.showcase img.hero-hires,
+.hero-right.showcase .show-card:hover img.hero-photo,
+.hero-right.showcase .show-card:hover img.hero-cropped{
+  display:block!important;transform:none!important;translate:none!important;rotate:none!important;
+  transition:none!important;
+}
+@media(max-width:480px){
+  .hero-right.showcase{gap:10px!important}
+  .hero-right.showcase .show-matches{gap:10px!important}
+}
+
+/* Header-only Learn AI guard: floating/hero Learn AI band */
+.learn-ai{display:none!important}
