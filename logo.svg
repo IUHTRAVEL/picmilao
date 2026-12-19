@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">
+  <rect width="72" height="72" rx="14" fill="#04150E"/>
+  <!-- back photo frame (emerald light) -->
+  <rect x="8" y="8" width="42" height="42" rx="9" fill="none" stroke="#8FD0AE" stroke-width="3.4"/>
+  <!-- front photo frame (champagne gold) -->
+  <rect x="22" y="22" width="42" height="42" rx="9" fill="#0A2A1D" fill-opacity="0.94" stroke="#D8B77A" stroke-width="3.4"/>
+  <!-- P = Pic (warm ivory) -->
+  <path d="M17 47 V18 H26.5 a7.5 7.5 0 0 1 0 15 H17" fill="none" stroke="#F5EFE5" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- M = Milao (champagne gold) -->
+  <path d="M37 54 V33 L45.5 44.5 L54 33 V54" fill="none" stroke="#D8B77A" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PicMilao – Reverse Image Search &amp; Duplicate Photo Finder</title>
+<meta name="description" content="PicMilao by IUH Studio. One photo. Find its matches. Search the web or find matching and duplicate photos in your own gallery — privately, right in your browser.">
+<meta name="keywords" content="PicMilao, reverse image search, duplicate photo finder, find matching photos, similar photo finder, photo organizer, find duplicates in gallery, image similarity search">
+<meta name="author" content="Islam Ul Haq, IUH Studio">
+<meta name="theme-color" content="#04150E">
+<link rel="canonical" href="https://picmilao.example.com/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PicMilao">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PicMilao – One photo. Find its matches.">
+<meta property="og:description" content="Find matching and duplicate photos in your own gallery, privately in your browser. By IUH Studio.">
+<meta property="og:image" content="icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PicMilao","alternateName":"PicMilao by IUH Studio","applicationCategory":"MultimediaApplication","operatingSystem":"Web, Android, iOS","description":"One photo. Find its matches. Find matching and duplicate photos in your own gallery, privately in your browser.","offers":{"@type":"Offer","price":"3.99","priceCurrency":"USD"},"author":{"@type":"Person","name":"Islam Ul Haq"},"publisher":{"@type":"Organization","name":"IUH Studio"}}
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="PicMilao home">
+    <svg class="logo" viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="8" width="42" height="42" rx="9" fill="none" stroke="#8FD0AE" stroke-width="3.4"/><rect x="22" y="22" width="42" height="42" rx="9" fill="#0A2A1D" fill-opacity="0.94" stroke="#D8B77A" stroke-width="3.4"/><path d="M17 47 V18 H26.5 a7.5 7.5 0 0 1 0 15 H17" fill="none" stroke="#F5EFE5" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 54 V33 L45.5 44.5 L54 33 V54" fill="none" stroke="#D8B77A" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="brand-text"><span class="wm"><span class="wm-pic">Pic</span><span class="wm-milao">Milao</span></span><small>by IUH Studio</small></span>
+  </a>
+  <nav class="menu" id="menu">
+    <a href="#web-search">Web Search</a>
+    <a href="#my-photos">My Photos</a>
+    <a href="#how">How It Works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#help">Help</a>
+  </nav>
+  <div class="top-actions">
+    <button class="btn btn-gold btn-small" id="installBtn" type="button">Get the App</button>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <p class="eyebrow">PicMilao by IUH Studio</p>
+        <h1>Find the photo again.</h1>
+        <p class="sub">Search the web or your own gallery. Compare matches and
+          download your picks together.</p>
+        <div class="hero-tabs" role="tablist" aria-label="Search mode">
+          <a class="hero-tab" href="#web-search">Search the Web</a>
+          <a class="hero-tab active" href="#my-photos">Search My Photos</a>
+        </div>
+        <div class="hero-upload">
+          <label class="btn btn-gold" for="refInput">Choose a Photo</label>
+          <a class="quiet-link" href="#my-photos" onclick="setTimeout(function(){document.getElementById('sampleBtn').click()},50)">Try a Sample</a>
+          <p class="fine">One or two reference photos. In My Photos mode your pictures
+            are never uploaded — matching happens in your browser.</p>
+        </div>
+        <ul class="checklist">
+          <li>Your photos are never uploaded in My Photos mode</li>
+          <li>Works on mobile and computer — install it like an app</li>
+          <li>Download matches one by one or all together as ZIP</li>
+        </ul>
+      </div>
+      <div class="hero-right showcase" aria-hidden="true">
+        <div class="show-card show-ref">
+          <div class="sample-art art-a"></div>
+          <span class="show-tag">Reference photo</span>
+        </div>
+        <div class="show-matches">
+          <div class="show-card"><div class="sample-art art-a2"></div><span class="match-badge">Same Photo</span></div>
+          <div class="show-card"><div class="sample-art art-a3"></div><span class="match-badge">Cropped Version</span></div>
+          <div class="show-card"><div class="sample-art art-a4"></div><span class="match-badge">Higher Resolution</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="fine hero-fine">Sample artwork shown. PicMilao matches pictures by look and colour — it does not identify people.</p>
+  </section>
+
+  <!-- MY PHOTOS TOOL -->
+  <section class="section" id="my-photos">
+    <h2>My Photos — find matches in your gallery</h2>
+    <p class="lead">For your own gallery and your own characters. Everything runs in your
+      browser: <strong>your pictures are not uploaded anywhere.</strong></p>
+
+    <div class="tool">
+      <div class="tool-step">
+        <h3><span class="step-num">1</span> Reference photo (1 or 2)</h3>
+        <div class="dropzone" id="refDrop" tabindex="0">
+          <p>Drag &amp; drop, paste (Ctrl+V), or</p>
+          <label class="btn btn-ghost btn-small" for="refInput">Choose reference</label>
+          <input type="file" id="refInput" accept="image/*" multiple hidden>
+        </div>
+        <div class="thumbs" id="refThumbs"></div>
+      </div>
+
+      <div class="tool-step">
+        <h3><span class="step-num">2</span> Your gallery photos</h3>
+        <div class="dropzone" id="galDrop" tabindex="0">
+          <p>Drag &amp; drop many photos, or</p>
+          <label class="btn btn-ghost btn-small" for="galInput">Choose photos</label>
+          <label class="btn btn-ghost btn-small" for="folderInput" id="folderLabel">Choose folder</label>
+          <input type="file" id="galInput" accept="image/*" multiple hidden>
+          <input type="file" id="folderInput" accept="image/*" multiple webkitdirectory hidden>
+        </div>
+        <p class="fine" id="galCount">No gallery photos selected yet.</p>
+      </div>
+
+      <div class="tool-step">
+        <h3><span class="step-num">3</span> Sensitivity &amp; search</h3>
+        <div class="sens" role="radiogroup" aria-label="Sensitivity">
+          <label><input type="radio" name="sens" value="strict"> Strict <small>90%+</small></label>
+          <label><input type="radio" name="sens" value="balanced" checked> Balanced <small>75%+</small></label>
+          <label><input type="radio" name="sens" value="broad"> Broad <small>60%+</small></label>
+        </div>
+        <div class="tool-btns">
+          <button class="btn btn-gold" id="findBtn" type="button">Find Matches</button>
+          <button class="btn btn-ghost" id="sampleBtn" type="button">Try Sample</button>
+          <button class="btn btn-ghost" id="clearBtn" type="button">Clear</button>
+        </div>
+        <div class="progress-wrap" id="progressWrap" hidden>
+          <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+          <p class="fine" id="progressText">Working…</p>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </div>
+    </div>
+
+    <div class="results-head" id="resultsHead" hidden>
+      <h3 id="resultsTitle">Matching folder</h3>
+      <div class="tool-btns">
+        <button class="btn btn-ghost btn-small" id="selectAllBtn" type="button">Select all</button>
+        <button class="btn btn-ghost btn-small" id="selectNoneBtn" type="button">Clear selection</button>
+        <button class="btn btn-gold btn-small" id="zipBtn" type="button">Download selected as ZIP</button>
+      </div>
+    </div>
+    <div class="results" id="results"></div>
+  </section>
+
+  <!-- WEB SEARCH -->
+  <section class="section alt" id="web-search">
+    <h2>Web Search</h2>
+    <p class="lead">Reverse image search across the web — where else does this picture appear?</p>
+    <div class="tool">
+      <div class="dropzone">
+        <p>Drag &amp; drop a photo, paste an image link, or</p>
+        <label class="btn btn-ghost btn-small" for="webInput">Choose photo</label>
+        <input type="file" id="webInput" accept="image/*" hidden>
+        <input type="url" class="url-input" id="webUrl" placeholder="Paste image URL…">
+      </div>
+      <p class="notice"><strong>Coming soon.</strong> Web Search goes live when our search
+        provider API is connected. We will never show fake results. Until then, the
+        <a href="#my-photos">My Photos</a> search above is fully live — try it now.</p>
+      <button class="btn btn-gold" type="button" disabled>Search the Web — Coming Soon</button>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <h2>How It Works</h2>
+    <div class="cards">
+      <div class="card"><h3>1. Give a reference</h3><p>Pick one or two clear photos of the character, product or scene you are looking for.</p></div>
+      <div class="card"><h3>2. Pick your gallery</h3><p>Select many photos at once, or a whole folder where your browser supports it.</p></div>
+      <div class="card"><h3>3. Get one folder</h3><p>PicMilao compares every picture in your browser and gathers the matches with a match percentage.</p></div>
+      <div class="card"><h3>4. Download</h3><p>Save pictures one by one, or download the whole matching folder as one ZIP file.</p></div>
+    </div>
+
+    <h2 class="mt">Two modes</h2>
+    <div class="cards two">
+      <div class="card"><h3>My Photos <span class="pill pill-live">Live</span></h3>
+        <p>Find matching and duplicate photos inside your own gallery. Private by design —
+        processing happens on your device, nothing is uploaded.</p></div>
+      <div class="card"><h3>Web Search <span class="pill">Coming soon</span></h3>
+        <p>Reverse image search on the web. Goes live when the provider API is connected.
+        No fake results, ever.</p></div>
+    </div>
+
+    <h2 class="mt">Features</h2>
+    <div class="cards">
+      <div class="card"><h3>Private by design</h3><p>My Photos mode never uploads your pictures. Close the tab and everything is gone.</p></div>
+      <div class="card"><h3>Fast matching</h3><p>Picture structure and colour are compared in seconds, with a clear match percentage on every result.</p></div>
+      <div class="card"><h3>One folder, ZIP download</h3><p>All matches in one place. Tick what you want and download the folder as a single ZIP.</p></div>
+      <div class="card"><h3>Install like an app</h3><p>Add PicMilao to your home screen. No app-store fee, works on mobile and computer.</p></div>
+      <div class="card"><h3>Built for creators</h3><p>Keep a consistent character's pictures together across a big gallery — Emma, Swiss, Pakistan, any series.</p></div>
+      <div class="card"><h3>Honest results</h3><p>Similarity is a guide, not a promise. Low matches are marked so you can check them yourself.</p></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section alt" id="pricing">
+    <h2>Pricing</h2>
+    <p class="lead">Start with one free trial. One trial per email address.</p>
+    <div class="cards pricing">
+      <div class="card price-card">
+        <h3>Free Trial</h3><p class="price">$0</p>
+        <ul><li>1 search</li><li>Up to 100 gallery photos</li><li>Individual + ZIP download</li><li>One trial per email</li></ul>
+        <button class="btn btn-ghost" type="button" disabled>Coming Soon</button>
+      </div>
+      <div class="card price-card featured">
+        <h3>Monthly</h3><p class="price">$3.99<small>/month</small></p>
+        <ul><li>Unlimited searches</li><li>Large galleries</li><li>Individual + ZIP download</li><li>Mobile + computer</li></ul>
+        <button class="btn btn-gold" type="button" disabled>Coming Soon</button>
+      </div>
+      <div class="card price-card">
+        <h3>Yearly</h3><p class="price">$29<small>/year</small></p>
+        <ul><li>Everything in Monthly</li><li>Best value</li><li>Priority updates</li></ul>
+        <button class="btn btn-ghost" type="button" disabled>Coming Soon</button>
+      </div>
+      <div class="card price-card">
+        <h3>Lifetime</h3><p class="price">$79<small> once</small></p>
+        <ul><li>Everything, forever</li><li>Early supporter price</li><li>All future updates</li></ul>
+        <button class="btn btn-ghost" type="button" disabled>Coming Soon</button>
+      </div>
+    </div>
+    <p class="fine">Payments are not connected yet — buttons will go live with the payment launch.
+      The owner account (IUH Studio) is always free and unlimited.</p>
+  </section>
+
+  <!-- FAQ / HELP -->
+  <section class="section" id="help">
+    <h2>Help &amp; FAQ</h2>
+    <details><summary>Are my photos uploaded?</summary>
+      <p>No. In My Photos mode every comparison happens inside your browser. Your pictures
+      never leave your device.</p></details>
+    <details><summary>What kind of reference photo works best?</summary>
+      <p>A clear, sharp photo where the character or subject fills most of the frame.
+      Two references from different angles help even more.</p></details>
+    <details><summary>Does PicMilao identify people?</summary>
+      <p>No. PicMilao matches pictures by overall look and colour so you can organize your
+      own gallery and characters. It does not name or identify any person, and it is not
+      for searching other people's photos.</p></details>
+    <details><summary>Why did a wrong picture match?</summary>
+      <p>Similarity is not perfect — similar colours and layouts can score high. Use Strict
+      sensitivity and check low matches before downloading.</p></details>
+    <details><summary>How do I install it on my phone?</summary>
+      <p>Open this page in Chrome, tap “Get the App” or the browser menu's
+      “Install app / Add to Home screen”. It is free to install.</p></details>
+    <details><summary>When does Web Search start?</summary>
+      <p>When our search provider API is connected. We would rather wait than show fake results.</p></details>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section alt" id="about">
+    <h2>About PicMilao</h2>
+    <p class="lead">PicMilao is made by <strong>IUH Studio</strong> for creators who keep
+      thousands of character and series pictures and need the matching ones together, fast.</p>
+    <div class="cards two">
+      <div class="card"><h3>Owner</h3>
+        <p><strong>Islam Ul Haq</strong><br>Founder, IUH Studio<br>
+        AI content creator — video ads, UGC and cinematic storytelling.</p></div>
+      <div class="card"><h3>About IUH Studio</h3>
+        <p>IUH Studio builds AI video ads, short-form content and creator tools —
+        including the IUH MP3 Grabber and now PicMilao.</p></div>
+    </div>
+
+    <h2 class="mt">Terms &amp; Privacy</h2>
+    <div class="legal">
+      <p><strong>Your photos stay yours.</strong> In My Photos mode, pictures are processed
+      locally in your browser and are not uploaded, stored or shared by PicMilao.</p>
+      <p><strong>Use it on your own gallery.</strong> Only search photos you own or have
+      permission to use, such as your own characters and series. Do not use PicMilao to
+      track or identify other people.</p>
+      <p><strong>Results are a guide.</strong> Match percentages estimate visual similarity;
+      always check results yourself before publishing or deleting anything.</p>
+      <p><strong>Trial and plans.</strong> One free trial per email address. Paid plans begin
+      when payments are connected; prices may change before launch.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="8" width="42" height="42" rx="9" fill="none" stroke="#8FD0AE" stroke-width="3.4"/><rect x="22" y="22" width="42" height="42" rx="9" fill="#0A2A1D" fill-opacity="0.94" stroke="#D8B77A" stroke-width="3.4"/><path d="M17 47 V18 H26.5 a7.5 7.5 0 0 1 0 15 H17" fill="none" stroke="#F5EFE5" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 54 V33 L45.5 44.5 L54 33 V54" fill="none" stroke="#D8B77A" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="brand-text"><span class="wm"><span class="wm-pic">Pic</span><span class="wm-milao">Milao</span></span><small>by IUH Studio</small></span>
+  </div>
+  <nav class="foot-links">
+    <a href="#web-search">Web Search</a><a href="#my-photos">My Photos</a>
+    <a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#help">Help</a>
+  </nav>
+  <h3 class="foot-head">Our Websites</h3>
+  <nav class="foot-links">
+    <a href="https://iuh-marketing.netlify.app" target="_blank" rel="noopener">IUH Marketing</a>
+    <a href="https://iuhtravel.github.io" target="_blank" rel="noopener">IUH Travel</a>
+    <a href="https://iuh-mp3-grabber.dockhosting.cloud/" target="_blank" rel="noopener">IUH MP3 Grabber</a>
+  </nav>
+  <p class="fine">Not affiliated with Google, Facebook, Instagram or TikTok.</p>
+  <p class="copyright">PicMilao by IUH Studio © 2026 IUH Studio. All Rights Reserved.</p>
+</footer>
+
+<a class="learn-ai" href="https://iuh-marketing.netlify.app" target="_blank" rel="noopener">Learn AI</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="matching.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
