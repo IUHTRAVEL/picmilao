@@ -82,14 +82,13 @@
       <div class="hero-right showcase">
         <div class="show-card show-ref">
           <img class="sample-art hero-photo" src="hero-scenery.webp" alt="Reference photo: emerald mountain lake with snow peaks and a wooden boat at golden hour" width="1024" height="1280" fetchpriority="high">
-          <span class="show-tag">Reference photo</span>
-          <span class="match-pct">Your photo</span>
+          <span class="show-tag">Reference Photo</span>
         </div>
         <div class="show-arrow" aria-hidden="true">&#8594;</div>
         <div class="show-matches">
-          <div class="show-card"><img class="sample-art hero-photo" src="hero-scenery.webp" alt="Same photo found: emerald mountain lake" width="1024" height="1280" loading="lazy"><span class="match-badge">Same Photo</span><span class="match-pct">100% match</span></div>
-          <div class="show-card"><img class="sample-art hero-photo hero-cropped" src="hero-scenery.webp" alt="Cropped version of the same mountain lake photo" width="1024" height="1280" loading="lazy"><span class="match-badge">Cropped Version</span><span class="match-pct">94% match</span></div>
-          <div class="show-card"><img class="sample-art hero-photo hero-hires" src="hero-scenery.webp" alt="Higher resolution version of the same mountain lake photo" width="1024" height="1280" loading="lazy"><span class="match-badge">Higher Resolution</span><span class="match-pct">98% match</span></div>
+          <div class="show-card"><img class="sample-art hero-photo" src="hero-scenery.webp" alt="Same photo found: emerald mountain lake" width="1024" height="1280" loading="lazy"><span class="match-badge">Same Photo</span></div>
+          <div class="show-card"><img class="sample-art hero-photo hero-cropped" src="hero-scenery.webp" alt="Cropped version of the same mountain lake photo" width="1024" height="1280" loading="lazy"><span class="match-badge">Cropped Version</span></div>
+          <div class="show-card"><img class="sample-art hero-photo hero-hires" src="hero-scenery.webp" alt="Higher resolution version of the same mountain lake photo" width="1024" height="1280" loading="lazy"><span class="match-badge">Higher Resolution</span></div>
         </div>
       </div>
     </div>
@@ -97,7 +96,7 @@
   </section>
 
   <!-- MY PHOTOS TOOL -->
-  <section class="section" id="my-photos">
+  <section class="section sec-tool" id="my-photos">
     <h2>My Photos — find matches in your gallery</h2>
     <p class="lead">For your own gallery and your own characters. Everything runs in your
       browser: <strong>your pictures are not uploaded anywhere.</strong></p>
@@ -157,7 +156,7 @@
   </section>
 
   <!-- WEB SEARCH -->
-  <section class="section alt" id="web-search">
+  <section class="section alt sec-web" id="web-search">
     <h2>Web Search</h2>
     <p class="lead">Reverse image search across the web — where else does this picture appear?</p>
     <div class="tool">
@@ -175,38 +174,40 @@
   </section>
 
   <!-- HOW IT WORKS -->
-  <section class="section" id="how">
+  <section class="section sec-how" id="how">
     <h2>How It Works</h2>
-    <div class="cards">
-      <div class="card"><h3>1. Give a reference</h3><p>Pick one or two clear photos of the character, product or scene you are looking for.</p></div>
-      <div class="card"><h3>2. Pick your gallery</h3><p>Select many photos at once, or a whole folder where your browser supports it.</p></div>
-      <div class="card"><h3>3. Get one folder</h3><p>PicMilao compares every picture in your browser and gathers the matches with a match percentage.</p></div>
-      <div class="card"><h3>4. Download</h3><p>Save pictures one by one, or download the whole matching folder as one ZIP file.</p></div>
+    <div class="cards how-cards">
+      <div class="card how-card how-1"><h3>1. Give a reference</h3><p>Pick one or two clear photos of the character, product or scene you are looking for.</p></div>
+      <div class="card how-card how-2"><h3>2. Pick your gallery</h3><p>Select many photos at once, or a whole folder where your browser supports it.</p></div>
+      <div class="card how-card how-3"><h3>3. Get one folder</h3><p>PicMilao compares every picture in your browser and gathers the matches with a match percentage.</p></div>
+      <div class="card how-card how-4"><h3>4. Download</h3><p>Save pictures one by one, or download the whole matching folder as one ZIP file.</p></div>
     </div>
 
     <h2 class="mt">Two modes</h2>
-    <div class="cards two">
-      <div class="card"><h3>My Photos <span class="pill pill-live">Live</span></h3>
+    <div class="cards two mode-cards">
+      <div class="card mode-card mode-my"><h3>My Photos <span class="pill pill-live">Live</span></h3>
         <p>Find matching and duplicate photos inside your own gallery. Private by design —
         processing happens on your device, nothing is uploaded.</p></div>
-      <div class="card"><h3>Web Search <span class="pill">Coming soon</span></h3>
+      <div class="card mode-card mode-web"><h3>Web Search <span class="pill">Coming soon</span></h3>
         <p>Reverse image search on the web. Goes live when the provider API is connected.
         No fake results, ever.</p></div>
     </div>
 
     <h2 class="mt">Features</h2>
-    <div class="cards">
+    <div class="cards features-grid">
       <div class="card"><h3>Private by design</h3><p>My Photos mode never uploads your pictures. Close the tab and everything is gone.</p></div>
       <div class="card"><h3>Fast matching</h3><p>Picture structure and colour are compared in seconds, with a clear match percentage on every result.</p></div>
       <div class="card"><h3>One folder, ZIP download</h3><p>All matches in one place. Tick what you want and download the folder as a single ZIP.</p></div>
       <div class="card"><h3>Install like an app</h3><p>Add PicMilao to your home screen. No app-store fee, works on mobile and computer.</p></div>
       <div class="card"><h3>Built for creators</h3><p>Keep a consistent character's pictures together across a big gallery — Emma, Swiss, Pakistan, any series.</p></div>
       <div class="card"><h3>Honest results</h3><p>Similarity is a guide, not a promise. Low matches are marked so you can check them yourself.</p></div>
+      <div class="card"><h3>Two reference photos</h3><p>Give one clear reference, or two from different angles, for stronger and steadier matching.</p></div>
+      <div class="card"><h3>Sensitivity control</h3><p>Choose Strict, Balanced or Broad — tight matches only, or a wider net when you need it.</p></div>
     </div>
   </section>
 
   <!-- RATING CARDS (sample, no fake reviews) -->
-  <section class="section" id="ratings">
+  <section class="section sec-ratings" id="ratings">
     <h2>What users will love</h2>
     <p class="lead">Sample rating cards — real user reviews will appear here after launch.
       No fake names, no invented reviews.</p>
@@ -244,7 +245,7 @@
   </section>
 
   <!-- PRICING -->
-  <section class="section alt" id="pricing">
+  <section class="section alt sec-pricing" id="pricing">
     <h2>Pricing</h2>
     <p class="lead">Start with one free trial. One trial per email address.</p>
     <div class="cards pricing">
@@ -274,7 +275,7 @@
   </section>
 
   <!-- FAQ / HELP -->
-  <section class="section" id="help">
+  <section class="section sec-help" id="help">
     <h2>Help &amp; FAQ</h2>
     <details><summary>Are my photos uploaded?</summary>
       <p>No. In My Photos mode every comparison happens inside your browser. Your pictures
@@ -297,7 +298,7 @@
   </section>
 
   <!-- ABOUT -->
-  <section class="section alt" id="about">
+  <section class="section alt sec-about" id="about">
     <h2>About PicMilao</h2>
     <p class="lead">PicMilao is made by <strong>IUH Studio</strong> for creators who keep
       thousands of character and series pictures and need the matching ones together, fast.</p>
@@ -315,23 +316,37 @@
         <p class="eyebrow">Meet the Owner</p>
         <h3>Islam Ul Haq</h3>
         <p class="owner-role">Founder, IUH Studio · AI Content Creator</p>
-        <p>Islam Ul Haq is an AI content creator and the founder of IUH Studio,
-          where he creates AI video ads, UGC and cinematic storytelling content
-          for brands and creators.</p>
+        <p>Islam Ul Haq is an AI content creator and the founder of
+          <strong>IUH Studio</strong> — a creative studio that helps brands and
+          creators tell their story with modern AI production, premium visuals
+          and content made for today's social platforms.</p>
         <p>PicMilao was born from a creator's everyday problem: a gallery full of
           character pictures, series frames and near-identical shots — and no
-          quick way to bring the matching ones together. PicMilao makes that
-          search simple: give it one or two reference pictures, and it gathers
-          the matching pictures from your own gallery into one place, ready to
-          download individually or as a ZIP.</p>
-        <p>Built for creators, editors and storytellers who work with characters
-          every day — private by design, with your pictures staying on your device.</p>
+          quick way to bring the matching ones together. Give PicMilao one or
+          two reference pictures, and it gathers the matching pictures from
+          your own gallery into one place, ready to download individually or
+          as a ZIP — private by design, with your pictures staying on your device.</p>
+        <h4 class="owner-services-title">What Our Company Does</h4>
+        <ul class="owner-services">
+          <li><strong>AI Video Ads</strong><span>Premium AI-made commercials and product ads for brands.</span></li>
+          <li><strong>UGC Ads</strong><span>Natural, creator-style ad videos made to feel real and relatable.</span></li>
+          <li><strong>Cinematic Storytelling Ads</strong><span>Emotional, film-style brand stories with a premium look.</span></li>
+          <li><strong>Short-Form Video Editing</strong><span>Reels, Shorts and TikTok edits with hooks, captions and clean pacing.</span></li>
+          <li><strong>Podcast Clips</strong><span>Long podcast recordings cut into sharp, shareable short clips.</span></li>
+          <li><strong>AI Tools &amp; Websites</strong><span>Useful creator tools built in-house, including PicMilao and the
+            <a href="https://iuh-mp3-grabber.dockhosting.cloud/" target="_blank" rel="noopener">IUH MP3 Grabber</a>.</span></li>
+          <li><strong><a href="https://iuhtravel.github.io" target="_blank" rel="noopener">IUH Travel</a></strong><span>Travel guides and destination content for explorers.</span></li>
+          <li><strong><a href="https://iuh-marketing.netlify.app" target="_blank" rel="noopener">IUH Marketing</a></strong><span>AI marketing, content and learning for brands and creators.</span></li>
+        </ul>
+        <p>From a single ad to a complete content system, IUH Studio builds
+          every project with one goal: content that looks premium, feels
+          human, and is ready to publish.</p>
       </div>
     </div>
     <div class="cards two">
-      <div class="card"><h3>About IUH Studio</h3>
-        <p>IUH Studio builds AI video ads, short-form content and creator tools —
-        including the IUH MP3 Grabber and now PicMilao.</p></div>
+      <div class="card"><h3>The IUH Studio Promise</h3>
+        <p>Premium quality, honest work and content made with care — whether it
+        is an ad, a story, a website or a tool like PicMilao.</p></div>
       <div class="card"><h3>Why PicMilao</h3>
         <p>One reference picture, every matching picture from your gallery in one
         folder — no more scrolling through thousands of photos by hand.</p></div>
@@ -352,7 +367,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="section" id="contact">
+  <section class="section sec-contact" id="contact">
     <h2>Contact</h2>
     <p class="lead">Questions, feedback or business inquiries — write to IUH Studio.</p>
     <div class="cards two">
