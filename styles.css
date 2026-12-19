@@ -365,3 +365,21 @@ img.hero-hires{filter:saturate(1.18) contrast(1.07) brightness(1.04)}
  .match-badge,.show-tag{font-size:10.5px;padding:4px 8px;left:7px;bottom:7px}
  .match-pct{font-size:10px;padding:3px 7px;top:7px;right:7px}
 }
+
+/* ===== Rating cards (sample, Moonrise-style) ===== */
+.rating-summary{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px;
+ background:linear-gradient(165deg,rgba(216,183,122,.16),#0E3524);border:1px solid var(--gold);
+ border-radius:22px;padding:24px 28px;box-shadow:0 24px 55px rgba(216,183,122,.16)}
+.rating-big{font-size:clamp(28px,5vw,42px);letter-spacing:.12em;color:var(--gold);
+ text-shadow:0 0 26px rgba(216,183,122,.55);line-height:1}
+.rating-summary p{margin:0;font-size:18px}
+.rating-cards{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.rating-card{position:relative;overflow:hidden}
+.rating-card::before{content:"“";position:absolute;top:-18px;right:14px;
+ font-family:"Cormorant Garamond",Georgia,serif;font-size:96px;color:rgba(216,183,122,.18)}
+.stars{color:var(--gold);font-size:22px;letter-spacing:.18em;margin-bottom:12px;
+ text-shadow:0 0 18px rgba(216,183,122,.45)}
+.rating-card p{font-size:16px;color:var(--ivory)}
+.rating-meta{margin-top:16px!important;font-size:12.5px!important;letter-spacing:.1em;
+ text-transform:uppercase;color:var(--muted)!important;font-weight:700}
+@media (max-width:560px){.rating-summary{padding:20px}.rating-big{font-size:28px}}
