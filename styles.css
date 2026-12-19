@@ -818,3 +818,39 @@ img.hero-hires{filter:saturate(1.18) contrast(1.07) brightness(1.04)}
 
 /* Header-only Learn AI guard: floating/hero Learn AI band */
 .learn-ai{display:none!important}
+
+
+/* ===== PicMilao byline sliding (user order 20 Dec) =====
+   Logo/PicMilao ke neeche "by IUH Studio" IUH Travel style
+   musalsal left slide hota rahe; header + footer dono. */
+.brand-text{min-width:0}
+.brand-text .brand-byline{
+  display:block!important;width:118px;max-width:118px;overflow:hidden;
+  white-space:nowrap;line-height:1.35;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%);
+}
+.brand-byline-track{
+  display:flex;width:max-content;white-space:nowrap;
+  animation:picmilaoBylineSlide 5.5s linear infinite;
+  will-change:transform;
+}
+.brand-byline-track>span{flex:none;padding-right:22px}
+@keyframes picmilaoBylineSlide{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.brand:hover .brand-byline-track,
+.brand:focus-visible .brand-byline-track{animation-play-state:paused}
+@media(max-width:820px){
+  .brand-text .brand-byline{width:96px;max-width:96px}
+}
+@media(max-width:420px){
+  .brand-text .brand-byline{
+    display:block!important;width:82px;max-width:82px;
+    font-size:7.5px;letter-spacing:.18em;margin-top:1px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .brand-byline-track{animation:none}
+}
