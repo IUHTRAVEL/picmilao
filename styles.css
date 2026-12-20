@@ -1093,3 +1093,63 @@ img.hero-hires{filter:saturate(1.18) contrast(1.07) brightness(1.04)}
 /* ===== Har picture/video corner cross (user order 20 Dec) ===== */
 .media-card{position:relative}
 .media-card .media-cross{top:8px;right:8px;z-index:5}
+
+/* ===== Mobile app compact (2026-12-20 user order) ===== */
+@media (max-width:640px){
+  html{-webkit-text-size-adjust:100%}
+  body{font-size:14.5px;line-height:1.52}
+  .topbar{padding:8px 12px;gap:8px}
+  .brand{gap:8px}.logo{width:34px;height:34px}
+  .brand-text{font-size:18px}.brand-text small{font-size:8.5px}
+  .top-actions{gap:6px}
+  .btn{padding:10px 16px;font-size:14px}
+  .btn-small{padding:8px 12px;font-size:12.5px}
+  .hero{padding:24px 14px 22px}
+  .eyebrow{font-size:10.5px;letter-spacing:.18em}
+  .hero h1{font-size:32px;line-height:1.1;margin:7px 0 9px}
+  .sub{font-size:14.5px;margin-bottom:16px}
+  .hero-btns{gap:9px}
+  .checklist{margin-top:16px;font-size:13.5px}
+  .checklist li{padding:4px 0 4px 24px}
+  .showcase{gap:10px;margin:22px 0 6px}
+  .show-card{width:118px}
+  .sample-art{height:146px;border-radius:14px}
+  .show-ref img.sample-art.hero-photo{height:200px}
+  .show-matches img.sample-art.hero-photo{height:104px}
+  .show-arrow{font-size:24px}
+  .section{padding:30px 14px}
+  .section h2{font-size:25px;margin-bottom:9px}
+  .section h2.mt{margin-top:26px}
+  .lead{font-size:14.5px}
+  .cards{gap:11px;margin-top:16px}
+  .cards.two{grid-template-columns:1fr}
+  .card{padding:16px;border-radius:15px}
+  .card h3{font-size:16px;margin-bottom:6px}
+  .card p{font-size:13.5px}
+  .tool{padding:16px 13px;border-radius:16px;margin-top:18px}
+  .tool-step{padding:13px 0}
+  .tool-step h3{font-size:16px;margin-bottom:10px}
+  .step-num{width:25px;height:25px;font-size:13px}
+  .dropzone{padding:18px 12px;gap:9px;border-radius:14px}
+  .url-input{padding:10px 13px;font-size:13.5px}
+  .thumbs{gap:9px}
+  .thumbs figure{width:82px}
+  .thumbs img{width:82px;height:82px;border-radius:10px}
+  .sens{gap:8px;margin-bottom:13px}
+  .sens label{padding:8px 13px;font-size:13.5px}
+  .tool-btns{gap:9px}
+  .results-head{margin:22px 0 11px}
+  .results-head h3{font-size:18px}
+  .results{grid-template-columns:repeat(2,1fr);gap:10px}
+  .result-card{border-radius:13px}
+  .result-card img{height:128px}
+  .result-card .meta{padding:9px}
+  .price{font-size:32px}
+  details{padding:13px 15px;border-radius:13px}
+  summary{font-size:15px}
+  .footer{padding:32px 14px 28px}
+  .foot-links{gap:12px}
+  .learn-ai{font-size:13px;padding:10px 15px;right:10px;bottom:12px}
+  .media-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+  .owner-photo{max-width:260px}
+}

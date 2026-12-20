@@ -1,4 +1,4 @@
-const CACHE = 'picmilao-v15-cross';
+const CACHE = 'picmilao-v16-mobile';
 const CORE = ['./', './index.html', './styles.css', './app.js', './matching.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
