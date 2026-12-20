@@ -1089,3 +1089,7 @@ img.hero-hires{filter:saturate(1.18) contrast(1.07) brightness(1.04)}
     width:80px;min-width:80px;max-width:80px;height:32px;padding:0 5px;font-size:11px}
   .topbar .burger{padding:4px 7px}
 }
+
+/* ===== Har picture/video corner cross (user order 20 Dec) ===== */
+.media-card{position:relative}
+.media-card .media-cross{top:8px;right:8px;z-index:5}

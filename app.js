@@ -501,7 +501,9 @@ $('sampleBtn').addEventListener('click', async () => {
     });
     var del = document.createElement('button');
     del.type = 'button'; del.className = 'media-delete-btn'; del.textContent = 'Delete';
-    del.addEventListener('click', function () {
+    function deleteMedia() {
+      var label = it.type === 'picture' ? 'picture' : 'video';
+      if (!window.confirm('Ye ' + label + ' delete kar dein?\n' + it.name)) return;
       dbOp('readwrite', function (store) { return store.delete(it.id); })
         .then(function () {
           items = items.filter(function (x) { return x.id !== it.id; });
@@ -509,9 +511,20 @@ $('sampleBtn').addEventListener('click', async () => {
           render();
         })
         .catch(function () { setMediaStatus('Delete nahi ho saka. Dobara try karein.'); });
-    });
+    }
+    del.addEventListener('click', deleteMedia);
     btns.appendChild(dl); btns.appendChild(del);
     card.appendChild(btns);
+    var cross = document.createElement('button');
+    cross.type = 'button';
+    cross.className = 'thumb-remove media-cross';
+    cross.textContent = '×';
+    cross.title = 'Delete ' + it.name;
+    cross.setAttribute('aria-label', 'Delete ' + it.name);
+    cross.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation(); deleteMedia();
+    });
+    card.appendChild(cross);
     return card;
   }
 
