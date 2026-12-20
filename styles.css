@@ -1153,3 +1153,16 @@ img.hero-hires{filter:saturate(1.18) contrast(1.07) brightness(1.04)}
   .media-grid{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
   .owner-photo{max-width:260px}
 }
+
+/* Mobile aur chhota v2 */
+@media (max-width:640px){
+  body{font-size:13px;line-height:1.45}
+  h1,.hero h1{font-size:26px!important;line-height:1.15}
+  h2{font-size:19px!important} h3{font-size:15px!important}
+  .hero{padding:14px 12px!important}
+  .hero img,.owner-photo,.showcase img{max-width:180px!important;max-height:220px;object-fit:cover}
+  section,.section,.panel,.card,.tool{padding:12px!important;border-radius:14px}
+  button,.btn,a.btn{padding:8px 12px!important;font-size:13px!important;border-radius:10px}
+  input,select,textarea{font-size:13px;padding:8px 10px}
+  .topbar{padding:6px 10px}.logo{width:28px;height:28px}.brand-text{font-size:16px}
+}
