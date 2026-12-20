@@ -196,10 +196,21 @@ function renderResults(threshold, checkedSet) {
     const name = document.createElement('p'); name.className = 'name'; name.textContent = m.file.name;
     const row = document.createElement('div'); row.className = 'row';
     const label = document.createElement('label');
+    label.className = 'select-label';
     const cb = document.createElement('input');
     cb.type = 'checkbox'; cb.checked = checkedSet ? checkedSet.has(m) : true;
     cb.dataset.idx = idx; cb.className = 'pick';
-    label.append(cb, document.createTextNode(' Select'));
+    const selectText = document.createElement('span');
+    selectText.className = 'select-text';
+    const syncSelected = () => {
+      card.classList.toggle('is-selected', cb.checked);
+      label.classList.toggle('is-selected', cb.checked);
+      selectText.textContent = cb.checked ? 'Selected' : 'Select';
+      card.setAttribute('aria-selected', cb.checked ? 'true' : 'false');
+    };
+    cb.addEventListener('change', syncSelected);
+    label.append(cb, selectText);
+    syncSelected();
     const dl = document.createElement('button');
     dl.type = 'button'; dl.className = 'dl-btn'; dl.textContent = 'Download';
     dl.addEventListener('click', () => downloadOne(m));
@@ -229,10 +240,26 @@ function selectedMatches() {
   return Array.from(document.querySelectorAll('.pick:checked'))
     .map(cb => matches[Number(cb.dataset.idx)]).filter(Boolean);
 }
-$('selectAllBtn').addEventListener('click', () =>
-  document.querySelectorAll('.pick').forEach(cb => { cb.checked = true; }));
-$('selectNoneBtn').addEventListener('click', () =>
-  document.querySelectorAll('.pick').forEach(cb => { cb.checked = false; }));
+function syncPickStates() {
+  document.querySelectorAll('.result-card').forEach(card => {
+    const cb = card.querySelector('.pick');
+    const label = card.querySelector('.select-label');
+    const text = card.querySelector('.select-text');
+    if (!cb) return;
+    card.classList.toggle('is-selected', cb.checked);
+    if (label) label.classList.toggle('is-selected', cb.checked);
+    if (text) text.textContent = cb.checked ? 'Selected' : 'Select';
+    card.setAttribute('aria-selected', cb.checked ? 'true' : 'false');
+  });
+}
+$('selectAllBtn').addEventListener('click', () => {
+  document.querySelectorAll('.pick').forEach(cb => { cb.checked = true; });
+  syncPickStates();
+});
+$('selectNoneBtn').addEventListener('click', () => {
+  document.querySelectorAll('.pick').forEach(cb => { cb.checked = false; });
+  syncPickStates();
+});
 
 $('zipBtn').addEventListener('click', async () => {
   const picked = selectedMatches();
@@ -264,9 +291,15 @@ $('zipBtn').addEventListener('click', async () => {
 $('clearBtn').addEventListener('click', () => {
   refUrls.forEach(u => URL.revokeObjectURL(u));
   galUrls.forEach(u => URL.revokeObjectURL(u));
+  matches.forEach(m => { if (m.url) URL.revokeObjectURL(m.url); });
   referenceFiles = []; galleryFiles = []; matches = []; refUrls = []; galUrls = [];
   refThumbs.innerHTML = ''; galThumbs.innerHTML = '';
-  resultsEl.innerHTML = ''; resultsHead.hidden = true;
+  resultsEl.innerHTML = '';
+  resultsHead.hidden = true;
+  resultsTitle.textContent = 'Matching folder';
+  progressWrap.hidden = true;
+  progressBar.style.width = '0';
+  progressText.textContent = 'Working…';
   galCount.textContent = 'No gallery photos selected yet.';
   refInput.value = ''; galInput.value = ''; folderInput.value = '';
   setStatus('');
@@ -316,7 +349,7 @@ $('sampleBtn').addEventListener('click', async () => {
   var openSection = null;       // 'picture' | 'video' | null
   var objectUrls = [];
   var els = {
-    search: $('mediaSearch'), status: $('mediaStatus'),
+    search: $('mediaSearch'), status: $('mediaStatus'), noResults: $('mediaNoResults'),
     storageFill: $('mediaStorageFill'), storageText: $('mediaStorageText'),
     picturesToggle: $('picturesToggle'), videosToggle: $('videosToggle'),
     picturesBody: $('picturesBody'), videosBody: $('videosBody'),
@@ -499,6 +532,11 @@ $('sampleBtn').addEventListener('click', async () => {
     revokeUrls();
     renderMeta();
     renderStorage();
+    var q = els.search.value.trim().toLowerCase();
+    var found = q ? items.filter(function (it) {
+      return it.name.toLowerCase().indexOf(q) !== -1;
+    }).length : 0;
+    if (els.noResults) els.noResults.hidden = !(q && found === 0);
     renderSection('picture', els.picturesGrid, els.picturesEmpty, els.picturesBody, els.picturesToggle);
     renderSection('video', els.videosGrid, els.videosEmpty, els.videosBody, els.videosToggle);
   }
