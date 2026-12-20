@@ -1,4 +1,4 @@
-const CACHE = 'picmilao-v9-hero-labels-below';
+const CACHE = 'picmilao-v11-hero-media-buttons';
 const CORE = ['./', './index.html', './styles.css', './app.js', './matching.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => {

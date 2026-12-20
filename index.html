@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9-hero-labels-below">
+<link rel="stylesheet" href="styles.css?v=11-hero-media-buttons">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"PicMilao","alternateName":"PicMilao by IUH Studio","applicationCategory":"MultimediaApplication","operatingSystem":"Web, Android, iOS","description":"One photo. Find its matches. Find matching and duplicate photos in your own gallery, privately in your browser.","offers":{"@type":"Offer","price":"3.99","priceCurrency":"USD"},"author":{"@type":"Person","name":"Islam Ul Haq"},"publisher":{"@type":"Organization","name":"IUH Studio"}}
 </script>
@@ -40,6 +40,7 @@
   <nav class="menu" id="menu">
     <a href="#web-search">Web Search</a>
     <a href="#my-photos">My Photos</a>
+    <a href="#my-media">My Media</a>
     <a href="#how">How It Works</a>
     <a href="#pricing">Pricing</a>
     <a href="#help">Help</a>
@@ -83,6 +84,14 @@
         <div class="show-card show-ref">
           <img class="sample-art hero-photo" src="owner.jpg" alt="Reference photo of Islam Ul Haq" fetchpriority="high">
           <span class="show-tag">Reference Photo</span>
+          <div class="hero-media-mini" aria-label="My Photos and Videos sections">
+            <button class="hero-media-btn hero-media-photos" id="heroPhotosBtn" type="button">
+              <span aria-hidden="true">🖼</span><strong>Photos</strong><small id="heroPhotosCount">0</small>
+            </button>
+            <button class="hero-media-btn hero-media-videos" id="heroVideosBtn" type="button">
+              <span aria-hidden="true">🎬</span><strong>Videos</strong><small id="heroVideosCount">0</small>
+            </button>
+          </div>
         </div>
         <div class="show-arrow" aria-hidden="true">&#8594;</div>
         <div class="show-matches">
@@ -94,6 +103,62 @@
     </div>
     <p class="fine hero-fine">One reference photo — its matches found together. PicMilao matches pictures by look and colour — it does not identify people.</p>
   </section>
+
+  <!-- MY MEDIA GALLERY: Pictures + Videos, front par hero ke neeche -->
+  <section class="section sec-media" id="my-media">
+    <h2>My Pictures &amp; Videos</h2>
+    <p class="lead">Apni pictures aur videos alag alag sections mein rakhein.
+      Front par kuch show nahi hota — section open karein ya search karein, tabhi media nazar ayega.</p>
+    <div class="media-panel">
+      <input type="search" class="media-search" id="mediaSearch"
+        placeholder="Search my pictures &amp; videos..." aria-label="Search my pictures and videos">
+      <div class="media-storage">
+        <div class="media-storage-bar"><div class="media-storage-fill" id="mediaStorageFill"></div></div>
+        <p class="fine" id="mediaStorageText">Storage check ho raha hai…</p>
+        <p class="fine media-backup-note">Ye storage isi device/browser mein hai, cloud par nahi.
+          Browser data clear ho jaye to media ja sakta hai — backup zaroor rakhein.</p>
+      </div>
+      <p class="status" id="mediaStatus" role="status"></p>
+
+      <div class="media-section media-pictures">
+        <button class="media-toggle media-toggle-pictures" id="picturesToggle" type="button"
+          aria-expanded="false" aria-controls="picturesBody">
+          <span class="media-toggle-icon" aria-hidden="true">🖼</span>
+          <span class="media-toggle-text"><strong>Pictures Section</strong>
+            <small id="picturesMeta">0 pictures · 0 B</small></span>
+          <span class="media-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="media-body" id="picturesBody" hidden>
+          <label class="btn media-import media-import-pictures" for="picturesInput">Import Pictures from Gallery</label>
+          <input type="file" id="picturesInput" accept="image/*" multiple hidden>
+          <div class="media-grid" id="picturesGrid"></div>
+          <p class="media-empty" id="picturesEmpty">Pictures Section khaali hai. Upar wale button se mobile gallery se pictures import karein.</p>
+        </div>
+      </div>
+
+      <div class="media-section media-videos">
+        <button class="media-toggle media-toggle-videos" id="videosToggle" type="button"
+          aria-expanded="false" aria-controls="videosBody">
+          <span class="media-toggle-icon" aria-hidden="true">🎬</span>
+          <span class="media-toggle-text"><strong>Videos Section</strong>
+            <small id="videosMeta">0 videos · 0 B</small></span>
+          <span class="media-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="media-body" id="videosBody" hidden>
+          <label class="btn media-import media-import-videos" for="videosInput">Import Videos from Gallery</label>
+          <input type="file" id="videosInput" accept="video/*" multiple hidden>
+          <div class="media-grid" id="videosGrid"></div>
+          <p class="media-empty" id="videosEmpty">Videos Section khaali hai. Upar wale button se mobile gallery se videos import karein.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="media-lightbox" id="mediaLightbox" hidden role="dialog" aria-label="Picture preview">
+    <button class="media-lightbox-close" id="mediaLightboxClose" type="button" aria-label="Close preview">×</button>
+    <img id="mediaLightboxImg" alt="Imported picture preview">
+    <p class="fine" id="mediaLightboxName"></p>
+  </div>
 
   <!-- MY PHOTOS TOOL -->
   <section class="section sec-tool" id="my-photos">
@@ -399,6 +464,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="matching.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=11-hero-media-buttons"></script>
 </body>
 </html>
